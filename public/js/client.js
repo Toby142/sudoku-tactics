@@ -1,6 +1,10 @@
 const socket = io();
 let currentLobbyId = null;
 
+window.debugLobbies = () => socket.emit('debug', 'lobbies');
+window.debugPlayers = () => socket.emit('debug', 'players');
+
+
 document.getElementById('createLobbyBtn').addEventListener('click', () => {
     const name = prompt('Enter your name:');
     socket.emit('createLobby', name, (lobbyId) => {
